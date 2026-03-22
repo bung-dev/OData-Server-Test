@@ -206,4 +206,7 @@ tasks
 .omc
 reports
 
+CLAUDE.md
+handoff.md
+
 # End of https://www.toptal.com/developers/gitignore/api/intellij+all,gradle,java,macos,windows
