@@ -25,6 +25,9 @@ dependencies {
     implementation 'org.apache.olingo:odata-commons-api:5.0.0'
     implementation 'org.apache.olingo:odata-commons-core:5.0.0'
 
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
     runtimeOnly 'com.h2database:h2'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
