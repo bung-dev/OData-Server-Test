@@ -67,7 +67,7 @@ public class DataInitializer implements CommandLineRunner {
 
     private void saveProduct(String name, String description, Integer price,
                              double rating, Category category, Supplier supplier) {
-        Product.builder()
+        Product product = Product.builder()
                 .name(name)
                 .description(description)
                 .price(price)
@@ -75,5 +75,7 @@ public class DataInitializer implements CommandLineRunner {
                 .category(category)
                 .supplier(supplier)
                 .build();
+
+        productRepository.save(product);
     }
 }
