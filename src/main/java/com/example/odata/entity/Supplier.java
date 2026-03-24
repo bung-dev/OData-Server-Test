@@ -9,7 +9,6 @@ import java.util.List;
 @Entity
 @Table(name = "suppliers")
 @Getter
-@Setter
 @NoArgsConstructor
 public class Supplier {
 
@@ -31,6 +30,13 @@ public class Supplier {
 
     @Builder
     public Supplier(String name, String email, String phone, String address) {
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.address = address;
+    }
+
+    public void update(String name, String email, String phone, String address) {
         this.name = name;
         this.email = email;
         this.phone = phone;

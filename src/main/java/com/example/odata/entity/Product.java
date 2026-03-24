@@ -4,14 +4,15 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "products")
+@EntityListeners(AuditingEntityListener.class)
 @Getter
-@Setter
 @NoArgsConstructor
 public class Product {
 
@@ -46,6 +47,16 @@ public class Product {
 
     @Builder
     public Product(String name, String description, Integer price, Double rating, Category category, Supplier supplier) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.rating = rating;
+        this.category = category;
+        this.supplier = supplier;
+    }
+
+    public void update(String name, String description, Integer price, Double rating,
+                       Category category, Supplier supplier) {
         this.name = name;
         this.description = description;
         this.price = price;

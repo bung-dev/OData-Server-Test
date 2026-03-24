@@ -12,7 +12,6 @@ import java.util.List;
 @Entity
 @Table(name = "categories")
 @Getter
-@Setter
 @NoArgsConstructor
 public class Category {
 
@@ -33,4 +32,8 @@ public class Category {
         this.description = description;
     }
 
+    public void update(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
 }
