@@ -63,6 +63,10 @@ src/
 │   │   └── FilterExpressionVisitor.java   # $filter → JPA Specification
 │   ├── exception/
 │   │   └── ODataErrorHelper.java          # OData 표준 에러 응답 생성
+│   ├── util/
+│   │   ├── ODataPropertyExtractor.java    # Entity 프로퍼티 추출 유틸리티
+│   │   ├── ExpandOptionResolver.java      # $expand 옵션 파싱 유틸리티
+│   │   └── ODataStringUtils.java          # 문자열 변환 유틸리티 (toCamelCase)
 │   ├── entity/
 │   │   ├── Product.java
 │   │   ├── Category.java
@@ -419,9 +423,12 @@ curl -X DELETE http://localhost:8080/odata/Suppliers(4)
 | HTTP 상태 | 발생 조건 |
 |-----------|-----------|
 | 400 Bad Request | `Name` 누락, 잘못된 `$filter` 구문 |
+| 403 Forbidden | 접근 권한 없음 |
 | 404 Not Found | 존재하지 않는 ID, 존재하지 않는 CategoryId/SupplierId |
 | 405 Method Not Allowed | 컬렉션에 PUT/DELETE 요청 |
+| 409 Conflict | 리소스 충돌 |
 | 500 Internal Server Error | 예상치 못한 서버 오류 |
+| 501 Not Implemented | 미구현 기능 요청 |
 
 ---
 
@@ -469,3 +476,15 @@ export JAVA_HOME="/c/Program Files/JetBrains/IntelliJ IDEA 2025.3.4/jbr"
 ---
 
 서비스 베이스 URL: `http://localhost:8080/odata`
+
+---
+
+## 리팩토링 이력
+
+| 항목 | 내용 |
+|------|------|
+| `util/ODataStringUtils` 추출 | `DemoEntityCollectionProcessor`, `FilterExpressionVisitor`의 중복 `toCamelCase()` 통합 |
+| `util/ExpandOptionResolver` 추출 | `DemoEntityCollectionProcessor`, `DemoEntityProcessor`의 중복 `resolveExpandNames()` 통합 |
+| `util/ODataPropertyExtractor` 추출 | `DemoEntityProcessor`의 4개 프로퍼티 추출 헬퍼 통합 |
+| `ODataErrorHelper` 확장 | `conflict()`, `forbidden()`, `notImplemented()` 메서드 추가 |
+| `ProductService` 레이지 로딩 개선 | 암묵적 `.getName()` 트리거 → `Hibernate.initialize()` 명시적 초기화 |
